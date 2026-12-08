@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CV Builder | Perfect CV By Adib</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    .builder-page{padding:35px 0 60px}
+    .builder-heading{text-align:center;margin-bottom:30px}
+    .builder-heading h1{color:#101d36;margin-bottom:8px}
+    .builder-layout{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+    .builder-panel,.preview-panel{background:#fff;border:1px solid #e3e8f0;border-radius:14px;padding:22px;box-shadow:0 5px 20px rgba(16,29,54,.05)}
+    .builder-panel h2,.preview-panel h2{font-size:21px;color:#101d36;margin-bottom:18px}
+    .field{margin-bottom:15px}
+    .field label{display:block;font-weight:600;margin-bottom:6px;color:#263650;font-size:14px}
+    .field input,.field textarea{width:100%;padding:11px 12px;border:1px solid #d7deea;border-radius:7px;font:inherit;font-size:14px}
+    .field textarea{min-height:85px;resize:vertical}
+    .section-title{font-size:16px;color:#1d3557;border-bottom:1px solid #e5eaf2;padding-bottom:8px;margin:24px 0 15px}
+    .cv-paper{background:#fff;color:#222;padding:30px 26px;min-height:650px;border:1px solid #dfe4eb;box-shadow:0 3px 12px rgba(0,0,0,.06)}
+    .cv-name{font-size:27px;color:#101d36;font-weight:700;margin-bottom:5px;overflow-wrap:anywhere}
+    .cv-contact{font-size:11px;color:#555;line-height:1.7;margin-bottom:22px;overflow-wrap:anywhere}
+    .cv-section{margin-top:18px}
+    .cv-section h3{font-size:13px;color:#1d3557;text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid #9aa9bd;padding-bottom:5px;margin-bottom:8px}
+    .cv-section p{font-size:12px;line-height:1.6;white-space:pre-line;overflow-wrap:anywhere}
+    .preview-note{font-size:12px;color:#68758a;margin-bottom:14px}
+    @media(max-width:800px){.builder-layout{grid-template-columns:1fr}.builder-page{padding:22px 0 40px}.builder-panel,.preview-panel{padding:17px}.cv-paper{padding:24px 18px;min-height:500px}}
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="logo">Perfect CV <span>By Adib</span></a>
+    <nav class="nav-links"><a href="index.html">Home</a><a href="templates.html">Templates</a></nav>
+  </div>
+</header>
+
+<main class="builder-page container">
+  <div class="builder-heading">
+    <h1>Build Your Professional CV</h1>
+    <p>Enter your information and see your CV update instantly.</p>
+  </div>
+
+  <div class="builder-layout">
+    <section class="builder-panel">
+      <h2>Enter Your Details</h2>
+
+      <h3 class="section-title">Personal Information</h3>
+      <div class="field"><label for="name">Full Name</label><input id="name" placeholder="e.g. John Smith"></div>
+      <div class="field"><label for="job">Professional Title</label><input id="job" placeholder="e.g. Marketing Executive"></div>
+      <div class="field"><label for="email">Email Address</label><input id="email" type="email" placeholder="john@example.com"></div>
+      <div class="field"><label for="phone">Phone Number</label><input id="phone" placeholder="+880 1XXXXXXXXX"></div>
+      <div class="field"><label for="location">Location</label><input id="location" placeholder="City, Country"></div>
+      <div class="field"><label for="linkedin">LinkedIn / Portfolio</label><input id="linkedin" placeholder="LinkedIn profile or website"></div>
+
+      <h3 class="section-title">Professional Summary</h3>
+      <div class="field"><label for="summary">Summary</label><textarea id="summary" placeholder="Write a short professional introduction..."></textarea></div>
+
+      <h3 class="section-title">Work Experience</h3>
+      <div class="field"><label for="experience">Experience Details</label><textarea id="experience" placeholder="Job Title | Company | Dates&#10;Describe your responsibilities and achievements..."></textarea></div>
+
+      <h3 class="section-title">Education</h3>
+      <div class="field"><label for="education">Education Details</label><textarea id="education" placeholder="Degree | Institution | Year&#10;Relevant academic details..."></textarea></div>
+
+      <h3 class="section-title">Skills</h3>
+      <div class="field"><label for="skills">Your Skills</label><textarea id="skills" placeholder="Communication, Leadership, MS Office..."></textarea></div>
+
+      <h3 class="section-title">Projects & Certifications</h3>
+      <div class="field"><label for="projects">Projects</label><textarea id="projects" placeholder="Project name and your contribution..."></textarea></div>
+      <div class="field"><label for="certifications">Certifications</label><textarea id="certifications" placeholder="Certificate name | Issuing organization | Year"></textarea></div>
+    </section>
+
+    <section class="preview-panel">
+      <h2>Live CV Preview</h2>
+      <p class="preview-note">Your CV preview updates as you type.</p>
+      <div class="cv-paper">
+        <div class="cv-name" id="p-name">Your Name</div>
+        <div style="font-size:13px;color:#1d3557;font-weight:600;margin-bottom:9px" id="p-job">Professional Title</div>
+        <div class="cv-contact" id="p-contact">Email | Phone | Location | LinkedIn / Portfolio</div>
+
+        <div class="cv-section" id="s-summary"><h3>Professional Summary</h3><p id="p-summary">Your professional summary will appear here.</p></div>
+        <div class="cv-section" id="s-experience"><h3>Work Experience</h3><p id="p-experience">Your experience will appear here.</p></div>
+        <div class="cv-section" id="s-education"><h3>Education</h3><p id="p-education">Your education will appear here.</p></div>
+        <div class="cv-section" id="s-skills"><h3>Skills</h3><p id="p-skills">Your skills will appear here.</p></div>
+        <div class="cv-section" id="s-projects"><h3>Projects</h3><p id="p-projects">Your projects will appear here.</p></div>
+        <div class="cv-section" id="s-certifications"><h3>Certifications</h3><p id="p-certifications">Your certifications will appear here.</p></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container"><p>© 2026 Perfect CV By Adib. All rights reserved.</p></div>
+</footer>
+
+<script>
+  const fields = [
+    ["name","p-name","Your Name"],
+    ["job","p-job","Professional Title"],
+    ["summary","p-summary","Your professional summary will appear here."],
+    ["experience","p-experience","Your experience will appear here."],
+    ["education","p-education","Your education will appear here."],
+    ["skills","p-skills","Your skills will appear here."],
+    ["projects","p-projects","Your projects will appear here."],
+    ["certifications","p-certifications","Your certifications will appear here."]
+  ];
+
+  fields.forEach(([inputId, previewId, placeholder]) => {
+    const input = document.getElementById(inputId);
+    const preview = document.getElementById(previewId);
+    input.addEventListener("input", () => {
+      preview.textContent = input.value.trim() || placeholder;
+    });
+  });
+
+  ["email","phone","location","linkedin"].forEach(id => {
+    document.getElementById(id).addEventListener("input", updateContact);
+  });
+
+  function updateContact(){
+    const values = ["email","phone","location","linkedin"]
+      .map(id => document.getElementById(id).value.trim())
+      .filter(Boolean);
+    document.getElementById("p-contact").textContent =
+      values.length ? values.join(" | ") : "Email | Phone | Location | LinkedIn / Portfolio";
+  }
+</script>
+</body>
+        </html>
