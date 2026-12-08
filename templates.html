@@ -157,6 +157,16 @@
       .gallery-grid { grid-template-columns: 1fr; }
       .paper { height: 350px; }
     }
+    /* Fix Template 02 Preview Height */
+.paper-two {
+  height: 330px;
+  min-height: 0;
+}
+
+.paper-two > * {
+  min-height: 0;
+  overflow: hidden;
+}
   </style>
 </head>
 
