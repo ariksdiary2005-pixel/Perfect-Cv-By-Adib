@@ -7,10 +7,6 @@
 <link rel="stylesheet" href="assets/css/style.css">
 
 <style>
-/* =====================================
-   BUILDER PAGE
-===================================== */
-
 *{
 box-sizing:border-box;
 }
@@ -156,6 +152,39 @@ font-size:12px;
 color:#68758a;
 margin-bottom:13px;
 line-height:1.5;
+}
+
+/* =====================================
+   PDF DOWNLOAD BUTTON
+===================================== */
+
+.pdf-toolbar{
+display:flex;
+justify-content:flex-end;
+align-items:center;
+gap:10px;
+margin-bottom:15px;
+}
+
+.pdf-download-btn{
+background:#101d36;
+color:#fff;
+border:0;
+border-radius:7px;
+padding:11px 19px;
+font-size:14px;
+font-weight:600;
+cursor:pointer;
+transition:background .2s;
+}
+
+.pdf-download-btn:hover{
+background:#1d3557;
+}
+
+.pdf-download-btn:disabled{
+opacity:.6;
+cursor:wait;
 }
 
 /* =====================================
@@ -342,7 +371,8 @@ background:#fff!important;
 .builder-heading,
 .builder-panel,
 .preview-panel>h2,
-.preview-note{
+.preview-note,
+.pdf-toolbar{
 display:none!important;
 }
 
@@ -552,14 +582,18 @@ page-break-inside:avoid;
 <h2>Live CV Preview</h2>
 <p class="preview-note">Your CV preview updates as you type.</p>
 
+<div class="pdf-toolbar">
+<button type="button" class="pdf-download-btn" id="download-pdf">
+Download PDF
+</button>
+</div>
+
 <div class="cv-paper">
 
 <div class="cv-header">
-
 <div class="cv-name" id="p-name">Your Name</div>
 <div class="cv-job" id="p-job" hidden></div>
 <div class="cv-contact" id="p-contact" hidden></div>
-
 </div>
 
 <div class="cv-section" id="s-summary">
@@ -877,7 +911,7 @@ fields:[
 volunteer:{
 list:"volunteer-list",
 count:++volunteerCount,
-label:"Volunteer Experience",
+label:"Volunteer",
 fields:[
 ["Role / Position","entry-title","e.g. Event Volunteer"],
 ["Organization","entry-place","Organization name"],
@@ -1139,6 +1173,28 @@ addEntry(type);
 });
 
 /* =====================================
+   DOWNLOAD CV AS PDF
+===================================== */
+
+$("download-pdf").addEventListener("click",()=>{
+
+const button=$("download-pdf");
+
+button.disabled=true;
+button.textContent="Preparing PDF...";
+
+setTimeout(()=>{
+
+window.print();
+
+button.disabled=false;
+button.textContent="Download PDF";
+
+},200);
+
+});
+
+/* =====================================
    INITIALIZE BUILDER
 ===================================== */
 
@@ -1156,4 +1212,4 @@ addEntry("education");
 </script>
 
 </body>
-  </html>
+   </html>
