@@ -138,6 +138,22 @@
 <div id="languages-list"></div>
 <button type="button" class="add-btn" id="add-language">+ Add Another Language</button>
 
+<h3 class="section-title">Awards &amp; Achievements</h3>
+<div id="awards-list"></div>
+<button type="button" class="add-btn" id="add-award">+ Add Another Award / Achievement</button>
+
+<h3 class="section-title">Training &amp; Workshops</h3>
+<div id="training-list"></div>
+<button type="button" class="add-btn" id="add-training">+ Add Another Training / Workshop</button>
+
+<h3 class="section-title">Volunteer Experience</h3>
+<div id="volunteer-list"></div>
+<button type="button" class="add-btn" id="add-volunteer">+ Add Volunteer Experience</button>
+
+<h3 class="section-title">References</h3>
+<div id="references-list"></div>
+<button type="button" class="add-btn" id="add-reference">+ Add Another Reference</button>
+
 </section>
 
 <section class="preview-panel">
@@ -183,6 +199,26 @@
 <div class="cv-section" id="s-languages">
 <h3>Languages</h3>
 <div id="p-languages"></div>
+</div>
+
+<div class="cv-section" id="s-awards" hidden>
+<h3>Awards &amp; Achievements</h3>
+<div id="p-awards"></div>
+</div>
+
+<div class="cv-section" id="s-training" hidden>
+<h3>Training &amp; Workshops</h3>
+<div id="p-training"></div>
+</div>
+
+<div class="cv-section" id="s-volunteer" hidden>
+<h3>Volunteer Experience</h3>
+<div id="p-volunteer"></div>
+</div>
+
+<div class="cv-section" id="s-references" hidden>
+<h3>References</h3>
+<div id="p-references"></div>
 </div>
 
 </div>
@@ -240,6 +276,10 @@ let educationCount=0;
 let projectCount=0;
 let certificationCount=0;
 let languageCount=0;
+let awardCount=0;
+let trainingCount=0;
+let volunteerCount=0;
+let referenceCount=0;
 
 function addEntry(type){
 const config={
@@ -281,6 +321,39 @@ list:"languages-list",count:++languageCount,label:"Language",
 fields:[
 ["Language Name","entry-title","e.g. English"],
 ["Proficiency Level","entry-level","", "select"]
+]},
+award:{
+list:"awards-list",count:++awardCount,label:"Award / Achievement",
+fields:[
+["Award / Achievement Name","entry-title","e.g. Employee of the Month"],
+["Awarding Organization","entry-place","Organization name"],
+["Date","entry-date","Month / Year"],
+["Details (Optional)","entry-detail","Briefly describe the achievement","textarea"]
+]},
+training:{
+list:"training-list",count:++trainingCount,label:"Training / Workshop",
+fields:[
+["Training / Workshop Title","entry-title","Program title"],
+["Training Provider","entry-place","Organization / Institution"],
+["Date / Duration","entry-date","Month / Year or duration"],
+["Details (Optional)","entry-detail","Topics covered or skills gained","textarea"]
+]},
+volunteer:{
+list:"volunteer-list",count:++volunteerCount,label:"Volunteer Experience",
+fields:[
+["Role / Position","entry-title","e.g. Event Volunteer"],
+["Organization","entry-place","Organization name"],
+["Dates","entry-date","Month Year – Month Year"],
+["Responsibilities & Contributions","entry-detail","Describe your contributions","textarea"]
+]},
+reference:{
+list:"references-list",count:++referenceCount,label:"Reference",
+fields:[
+["Full Name","entry-title","Reference full name"],
+["Position / Relationship","entry-role","Job title or professional relationship"],
+["Organization","entry-place","Organization name"],
+["Email Address","entry-email","name@example.com"],
+["Phone Number (Optional)","entry-phone","+880 1XXXXXXXXX"]
 ]}
 };
 
@@ -344,8 +417,13 @@ experience:["experience-list","p-experience","Your experience will appear here."
 education:["education-list","p-education","Your education will appear here."],
 project:["projects-list","p-projects",""],
 certification:["certifications-list","p-certifications",""],
-language:["languages-list","p-languages",""]
+language:["languages-list","p-languages",""],
+award:["awards-list","p-awards",""],
+training:["training-list","p-training",""],
+volunteer:["volunteer-list","p-volunteer",""],
+reference:["references-list","p-references",""]
 };
+
 const [listId,previewId]=mapping[type];
 const preview=$(previewId);
 preview.replaceChildren();
@@ -355,7 +433,11 @@ experience: "Experience",
 education: "Education",
 project: "Project",
 certification: "Certification",
-language: "Language"
+language: "Language",
+award: "Award / Achievement",
+training: "Training / Workshop",
+volunteer: "Volunteer Experience",
+reference: "Reference"
 };
 
 $(listId).querySelectorAll(".entry-card").forEach((card,index)=>{
@@ -378,15 +460,28 @@ title.textContent=values[0];
 if(values[0])entry.appendChild(title);
 
 const meta=document.createElement("small");
-const metaValues=type==="project"?[values[1],values[2],values[3]]:
-type==="certification"?[values[1],values[2],values[3]]:
-type==="language"?[values[1]]:[values[1],values[2]];
+let metaValues=[];
+let detailValue="";
+
+if(type==="project" || type==="certification"){
+metaValues=[values[1],values[2],values[3]];
+}else if(type==="language"){
+metaValues=[values[1]];
+}else if(type==="reference"){
+metaValues=[values[1],values[2],values[3],values[4]];
+}else{
+metaValues=[values[1],values[2]];
+}
+
+if(type==="experience" || type==="education" || type==="award" ||
+type==="training" || type==="volunteer"){
+detailValue=values[3];
+}else if(type==="project"){
+detailValue=values[4];
+}
+
 meta.textContent=metaValues.filter(Boolean).join(" | ");
 if(meta.textContent)entry.appendChild(meta);
-
-const detailValue=type==="experience"?values[3]:
-type==="education"?values[3]:
-type==="project"?values[4]:"";
 
 if(detailValue){
 const p=document.createElement("p");
@@ -403,7 +498,7 @@ p.textContent=mapping[type][2];
 preview.appendChild(p);
 }
 }
-$(mapping[type][0]).closest(".builder-panel");
+
 const section=preview.closest(".cv-section");
 section.hidden=total===0 && !["experience","education"].includes(type);
 }
@@ -413,7 +508,11 @@ section.hidden=total===0 && !["experience","education"].includes(type);
 ["add-education","education"],
 ["add-project","project"],
 ["add-certification","certification"],
-["add-language","language"]
+["add-language","language"],
+["add-award","award"],
+["add-training","training"],
+["add-volunteer","volunteer"],
+["add-reference","reference"]
 ].forEach(([button,type])=>{
 $(button).addEventListener("click",()=>addEntry(type));
 });
