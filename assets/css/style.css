@@ -1,0 +1,26 @@
+:root {
+  --primary: #101d36;
+  --secondary: #1d3557;
+  --accent: #3569c8;
+  --background: #f5f7fb;
+  --white: #ffffff;
+  --text: #17243b;
+  --muted: #667085;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--background);
+  color: var(--text);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
