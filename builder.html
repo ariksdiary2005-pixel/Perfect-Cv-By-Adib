@@ -16,7 +16,7 @@
 .section-title{font-size:15px;color:#1d3557;border-bottom:1px solid #e5eaf2;padding-bottom:8px;margin:23px 0 14px}
 .field{margin-bottom:13px}
 .field label{display:block;font-weight:600;margin-bottom:5px;color:#263650;font-size:13px}
-.field input,.field textarea{width:100%;padding:10px 11px;border:1px solid #d7deea;border-radius:7px;font:inherit;font-size:14px}
+.field input,.field textarea,.field select{width:100%;padding:10px 11px;border:1px solid #d7deea;border-radius:7px;font:inherit;font-size:14px;background:#fff;color:#263650}
 .field textarea{min-height:75px;resize:vertical}
 .entry-card{border:1px solid #dfe5ee;border-radius:9px;padding:13px;margin-bottom:12px;background:#f9fbfe}
 .entry-card h4{font-size:14px;color:#263650;margin-bottom:12px}
@@ -34,11 +34,17 @@
 .cv-entry{margin-bottom:11px;break-inside:avoid}
 .cv-entry strong{font-size:10pt;color:#222}
 .cv-entry small{font-size:9pt;color:#555}
-@media(max-width:800px){.builder-layout{grid-template-columns:1fr}.builder-page{padding:20px 0 40px}.builder-panel,.preview-panel{padding:15px}.cv-paper{padding:23px 17px;min-height:500px}}
+@media(max-width:800px){
+.builder-layout{grid-template-columns:1fr}
+.builder-page{padding:20px 0 40px}
+.builder-panel,.preview-panel{padding:15px}
+.cv-paper{padding:23px 17px;min-height:500px}
+}
 </style>
 </head>
 
 <body>
+
 <header class="site-header">
 <div class="container">
 <a href="index.html" class="logo">Perfect CV <span>By Adib</span></a>
@@ -50,6 +56,7 @@
 </header>
 
 <main class="builder-page container">
+
 <div class="builder-heading">
 <h1>Build Your Professional CV</h1>
 <p>Enter your information and see your CV update instantly.</p>
@@ -58,18 +65,73 @@
 <div class="builder-layout">
 
 <section class="builder-panel">
+
 <h2>Enter Your Details</h2>
 
 <h3 class="section-title">Personal Information</h3>
-<div class="field"><label>Full Name</label><input id="name" placeholder="e.g. John Smith"></div>
-<div class="field"><label>Professional Title</label><input id="job" placeholder="e.g. Marketing Executive"></div>
-<div class="field"><label>Email Address</label><input id="email" type="email" placeholder="john@example.com"></div>
-<div class="field"><label>Phone Number</label><input id="phone" placeholder="+880 1XXXXXXXXX"></div>
-<div class="field"><label>Location</label><input id="location" placeholder="City, Country"></div>
-<div class="field"><label>LinkedIn / Portfolio</label><input id="linkedin" placeholder="LinkedIn profile or website"></div>
 
-<h3 class="section-title">Professional Summary</h3>
-<div class="field"><label>Summary</label><textarea id="summary" placeholder="Write a short professional introduction..."></textarea></div>
+<div class="field">
+<label for="name">Full Name</label>
+<input id="name" placeholder="e.g. John Smith">
+</div>
+
+<div class="field">
+<label for="job">Professional Title</label>
+<input id="job" placeholder="e.g. Marketing Executive">
+</div>
+
+<div class="field">
+<label for="email">Email Address</label>
+<input id="email" type="email" placeholder="john@example.com">
+</div>
+
+<div class="field">
+<label for="phone">Phone Number</label>
+<input id="phone" placeholder="+880 1XXXXXXXXX">
+</div>
+
+<div class="field">
+<label for="location">Location</label>
+<input id="location" placeholder="City, Country">
+</div>
+
+<div class="field">
+<label for="linkedin">LinkedIn / Portfolio</label>
+<input id="linkedin" placeholder="LinkedIn profile or website">
+</div>
+
+<h3 class="section-title">Profile / Summary</h3>
+
+<div class="field">
+<label for="summary-heading">Choose Section Heading</label>
+<select id="summary-heading">
+<option value="Professional Summary">Professional Summary</option>
+<option value="Summary">Summary</option>
+<option value="About Me">About Me</option>
+<option value="About Myself">About Myself</option>
+<option value="Career Objective">Career Objective</option>
+<option value="Objective">Objective</option>
+<option value="Career Summary">Career Summary</option>
+<option value="Professional Profile">Professional Profile</option>
+<option value="Personal Profile">Personal Profile</option>
+<option value="Career Profile">Career Profile</option>
+<option value="Executive Summary">Executive Summary</option>
+<option value="Personal Statement">Personal Statement</option>
+<option value="Career Goal">Career Goal</option>
+<option value="Profile">Profile</option>
+<option value="custom">Custom Heading</option>
+</select>
+</div>
+
+<div class="field" id="custom-heading-field" style="display:none">
+<label for="custom-heading">Your Custom Heading</label>
+<input id="custom-heading" placeholder="Write your preferred heading">
+</div>
+
+<div class="field">
+<label for="summary">Write Your Content</label>
+<textarea id="summary" placeholder="Write your professional summary, career objective or personal profile..."></textarea>
+</div>
 
 <h3 class="section-title">Work Experience</h3>
 <div id="experience-list"></div>
@@ -80,28 +142,66 @@
 <button type="button" class="add-btn" id="add-education">+ Add Another Education</button>
 
 <h3 class="section-title">Skills</h3>
-<div class="field"><label>Your Skills</label><textarea id="skills" placeholder="Communication, Leadership, MS Office..."></textarea></div>
+<div class="field">
+<label for="skills">Your Skills</label>
+<textarea id="skills" placeholder="Communication, Leadership, MS Office..."></textarea>
+</div>
 
-<h3 class="section-title">Projects & Certifications</h3>
-<div class="field"><label>Projects</label><textarea id="projects" placeholder="Project name and your contribution..."></textarea></div>
-<div class="field"><label>Certifications</label><textarea id="certifications" placeholder="Certificate name | Organization | Year"></textarea></div>
+<h3 class="section-title">Projects</h3>
+<div class="field">
+<label for="projects">Projects</label>
+<textarea id="projects" placeholder="Project name and your contribution..."></textarea>
+</div>
+
+<h3 class="section-title">Certifications</h3>
+<div class="field">
+<label for="certifications">Certifications</label>
+<textarea id="certifications" placeholder="Certificate name | Organization | Year"></textarea>
+</div>
+
 </section>
 
 <section class="preview-panel">
+
 <h2>Live CV Preview</h2>
 <p class="preview-note">Your CV preview updates as you type.</p>
 
 <div class="cv-paper">
+
 <div class="cv-name" id="p-name">Your Name</div>
 <div class="cv-job" id="p-job">Professional Title</div>
 <div class="cv-contact" id="p-contact">Email | Phone | Location | LinkedIn / Portfolio</div>
 
-<div class="cv-section" id="s-summary"><h3>Professional Summary</h3><p id="p-summary">Your professional summary will appear here.</p></div>
-<div class="cv-section" id="s-experience"><h3>Work Experience</h3><div id="p-experience"><p>Your experience will appear here.</p></div></div>
-<div class="cv-section" id="s-education"><h3>Education</h3><div id="p-education"><p>Your education will appear here.</p></div></div>
-<div class="cv-section" id="s-skills"><h3>Skills</h3><p id="p-skills">Your skills will appear here.</p></div>
-<div class="cv-section" id="s-projects"><h3>Projects</h3><p id="p-projects">Your projects will appear here.</p></div>
-<div class="cv-section" id="s-certifications"><h3>Certifications</h3><p id="p-certifications">Your certifications will appear here.</p></div>
+<div class="cv-section" id="s-summary">
+<h3 id="p-summary-heading">Professional Summary</h3>
+<p id="p-summary">Your professional summary will appear here.</p>
+</div>
+
+<div class="cv-section" id="s-experience">
+<h3>Work Experience</h3>
+<div id="p-experience"><p>Your experience will appear here.</p></div>
+</div>
+
+<div class="cv-section" id="s-education">
+<h3>Education</h3>
+<div id="p-education"><p>Your education will appear here.</p></div>
+</div>
+
+<div class="cv-section" id="s-skills">
+<h3>Skills</h3>
+<p id="p-skills">Your skills will appear here.</p>
+</div>
+
+<div class="cv-section" id="s-projects">
+<h3>Projects</h3>
+<p id="p-projects">Your projects will appear here.</p>
+</div>
+
+<div class="cv-section" id="s-certifications">
+<h3>Certifications</h3>
+<p id="p-certifications">Your certifications will appear here.</p>
+</div>
+
 </div>
 </section>
 
@@ -109,15 +209,18 @@
 </main>
 
 <footer class="site-footer">
-<div class="container"><p>© 2026 Perfect CV By Adib. All rights reserved.</p></div>
+<div class="container">
+<p>© 2026 Perfect CV By Adib. All rights reserved.</p>
+</div>
 </footer>
 
 <script>
+
 const $ = id => document.getElementById(id);
 
-function updateText(inputId, previewId, placeholder){
-const value = $(inputId).value.trim();
-$(previewId).textContent = value || placeholder;
+function updateText(inputId,previewId,placeholder){
+const value=$(inputId).value.trim();
+$(previewId).textContent=value || placeholder;
 }
 
 [
@@ -131,41 +234,104 @@ $(previewId).textContent = value || placeholder;
 $(input).addEventListener("input",()=>updateText(input,preview,placeholder));
 });
 
+// Summary Heading Selection
+
+function updateSummaryHeading(){
+const selected=$("summary-heading").value;
+const isCustom=selected==="custom";
+
+$("custom-heading-field").style.display=isCustom?"block":"none";
+
+$("p-summary-heading").textContent=isCustom
+?($("custom-heading").value.trim()||"Your Heading")
+:selected;
+}
+
+$("summary-heading").addEventListener("change",updateSummaryHeading);
+$("custom-heading").addEventListener("input",updateSummaryHeading);
+
+// Contact Information
+
 ["email","phone","location","linkedin"].forEach(id=>{
 $(id).addEventListener("input",()=>{
 const values=["email","phone","location","linkedin"]
 .map(key=>$(key).value.trim()).filter(Boolean);
-$("p-contact").textContent=values.join(" | ") || "Email | Phone | Location | LinkedIn / Portfolio";
+
+$("p-contact").textContent=values.length
+?values.join(" | ")
+:"Email | Phone | Location | LinkedIn / Portfolio";
 });
 });
+
+// Multiple Experience and Education
 
 let experienceCount=0;
 let educationCount=0;
 
 function createEntry(type){
+
 const isExp=type==="experience";
 const id=isExp?++experienceCount:++educationCount;
 const list=$(isExp?"experience-list":"education-list");
+
 const card=document.createElement("div");
 card.className="entry-card";
-card.dataset.entryId=id;
 
 if(isExp){
+
 card.innerHTML=`
 <h4>Experience ${id}</h4>
-<div class="field"><label>Job Title</label><input class="entry-title" placeholder="e.g. Sales Executive"></div>
-<div class="field"><label>Company</label><input class="entry-place" placeholder="Company name"></div>
-<div class="field"><label>Dates</label><input class="entry-date" placeholder="e.g. Jan 2023 – Dec 2024"></div>
-<div class="field"><label>Responsibilities & Achievements</label><textarea class="entry-detail" placeholder="Describe your work and achievements..."></textarea></div>
-<button type="button" class="remove-btn">Remove Entry</button>`;
+
+<div class="field">
+<label>Job Title</label>
+<input class="entry-title" placeholder="e.g. Sales Executive">
+</div>
+
+<div class="field">
+<label>Company</label>
+<input class="entry-place" placeholder="Company name">
+</div>
+
+<div class="field">
+<label>Dates</label>
+<input class="entry-date" placeholder="e.g. Jan 2023 – Dec 2024">
+</div>
+
+<div class="field">
+<label>Responsibilities & Achievements</label>
+<textarea class="entry-detail" placeholder="Describe your work and achievements..."></textarea>
+</div>
+
+<button type="button" class="remove-btn">Remove Entry</button>
+`;
+
 }else{
+
 card.innerHTML=`
 <h4>Education ${id}</h4>
-<div class="field"><label>Degree / Qualification</label><input class="entry-title" placeholder="e.g. Bachelor of Business Administration"></div>
-<div class="field"><label>Institution</label><input class="entry-place" placeholder="Institution name"></div>
-<div class="field"><label>Year / Duration</label><input class="entry-date" placeholder="e.g. 2021 – 2025"></div>
-<div class="field"><label>Details / Results (Optional)</label><textarea class="entry-detail" placeholder="Relevant results, subjects or academic achievements..."></textarea></div>
-<button type="button" class="remove-btn">Remove Entry</button>`;
+
+<div class="field">
+<label>Degree / Qualification</label>
+<input class="entry-title" placeholder="e.g. Bachelor of Business Administration">
+</div>
+
+<div class="field">
+<label>Institution</label>
+<input class="entry-place" placeholder="Institution name">
+</div>
+
+<div class="field">
+<label>Year / Duration</label>
+<input class="entry-date" placeholder="e.g. 2021 – 2025">
+</div>
+
+<div class="field">
+<label>Details / Results (Optional)</label>
+<textarea class="entry-detail" placeholder="Relevant results, subjects or academic achievements..."></textarea>
+</div>
+
+<button type="button" class="remove-btn">Remove Entry</button>
+`;
 }
 
 card.querySelectorAll("input,textarea").forEach(input=>{
@@ -182,14 +348,17 @@ renderEntries(type);
 }
 
 function renderEntries(type){
+
 const isExp=type==="experience";
 const list=$(isExp?"experience-list":"education-list");
 const preview=$(isExp?"p-experience":"p-education");
+
 const cards=[...list.querySelectorAll(".entry-card")];
 
 preview.replaceChildren();
 
 cards.forEach(card=>{
+
 const title=card.querySelector(".entry-title").value.trim();
 const place=card.querySelector(".entry-place").value.trim();
 const date=card.querySelector(".entry-date").value.trim();
@@ -207,6 +376,7 @@ entry.appendChild(heading);
 const meta=document.createElement("small");
 meta.style.display="block";
 meta.textContent=[place,date].filter(Boolean).join(" | ");
+
 if(meta.textContent)entry.appendChild(meta);
 
 if(detail){
@@ -220,7 +390,9 @@ preview.appendChild(entry);
 
 if(!preview.children.length){
 const p=document.createElement("p");
-p.textContent=isExp?"Your experience will appear here.":"Your education will appear here.";
+p.textContent=isExp
+?"Your experience will appear here."
+:"Your education will appear here.";
 preview.appendChild(p);
 }
 }
@@ -230,6 +402,7 @@ $("add-education").addEventListener("click",()=>createEntry("education"));
 
 createEntry("experience");
 createEntry("education");
+
 </script>
 </body>
 </html>
