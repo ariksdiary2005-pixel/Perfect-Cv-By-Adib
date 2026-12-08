@@ -7,41 +7,397 @@
 <link rel="stylesheet" href="assets/css/style.css">
 
 <style>
-.builder-page{padding:30px 0 60px}
-.builder-heading{text-align:center;margin-bottom:28px}
-.builder-heading h1{color:#101d36;margin-bottom:8px}
-.builder-layout{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
-.builder-panel,.preview-panel{background:#fff;border:1px solid #e3e8f0;border-radius:14px;padding:20px;box-shadow:0 5px 20px rgba(16,29,54,.05)}
-.builder-panel h2,.preview-panel h2{font-size:20px;color:#101d36;margin-bottom:18px}
-.section-title{font-size:15px;color:#1d3557;border-bottom:1px solid #e5eaf2;padding-bottom:8px;margin:23px 0 14px}
-.field{margin-bottom:13px}
-.field label{display:block;font-weight:600;margin-bottom:5px;color:#263650;font-size:13px}
-.field input,.field textarea,.field select{width:100%;padding:10px 11px;border:1px solid #d7deea;border-radius:7px;font:inherit;font-size:14px;background:#fff;color:#263650}
-.field textarea{min-height:75px;resize:vertical}
-.entry-card{border:1px solid #dfe5ee;border-radius:9px;padding:13px;margin-bottom:12px;background:#f9fbfe}
-.entry-card h4{font-size:14px;color:#263650;margin-bottom:12px}
-.add-btn,.remove-btn{border:0;border-radius:7px;padding:9px 13px;font-weight:600;cursor:pointer;font-size:13px}
-.add-btn{background:#e8eef9;color:#1d3557;width:100%;margin-bottom:8px}
-.remove-btn{background:#fff0f0;color:#b42318;margin-top:5px}
-.cv-paper{background:#fff;color:#222;padding:28px 24px;min-height:650px;border:1px solid #dfe4eb;box-shadow:0 3px 12px rgba(0,0,0,.06);font-family:Arial,Helvetica,sans-serif;font-size:10pt;line-height:1.4}
-.cv-name{font-size:22pt;line-height:1.2;color:#101d36;font-weight:700;margin-bottom:5px;overflow-wrap:anywhere}
-.cv-job{font-size:10.5pt;color:#1d3557;font-weight:600;margin-bottom:8px}
-.cv-contact{font-size:9pt;color:#555;line-height:1.5;margin-bottom:20px;overflow-wrap:anywhere}
-.cv-section{margin-top:14px}
-.cv-section h3{font-size:10pt;color:#1d3557;text-transform:uppercase;letter-spacing:.6px;border-bottom:1px solid #9aa9bd;padding-bottom:5px;margin-bottom:7px}
-.cv-section p{font-size:9.5pt;line-height:1.45;white-space:pre-line;overflow-wrap:anywhere}
-.preview-note{font-size:12px;color:#68758a;margin-bottom:13px}
-.cv-entry{margin-bottom:11px;break-inside:avoid}
-.cv-entry strong{font-size:10pt;color:#222}
-.cv-entry small{font-size:9pt;color:#555;display:block}
-.cv-entry p{margin-top:4px}
-.cv-entry:empty{display:none}
-[hidden]{display:none!important}
+/* =====================================
+   BUILDER PAGE
+===================================== */
+
+*{
+box-sizing:border-box;
+}
+
+.builder-page{
+padding:30px 0 60px;
+}
+
+.builder-heading{
+text-align:center;
+margin-bottom:28px;
+}
+
+.builder-heading h1{
+color:#101d36;
+margin-bottom:8px;
+font-size:30px;
+}
+
+.builder-heading p{
+color:#68758a;
+}
+
+.builder-layout{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:22px;
+align-items:start;
+}
+
+.builder-panel,
+.preview-panel{
+background:#fff;
+border:1px solid #e3e8f0;
+border-radius:14px;
+padding:20px;
+box-shadow:0 5px 20px rgba(16,29,54,.05);
+min-width:0;
+}
+
+.builder-panel h2,
+.preview-panel h2{
+font-size:20px;
+color:#101d36;
+margin-bottom:18px;
+}
+
+.section-title{
+font-size:15px;
+color:#1d3557;
+border-bottom:1px solid #e5eaf2;
+padding-bottom:8px;
+margin:23px 0 14px;
+}
+
+.field{
+margin-bottom:13px;
+}
+
+.field label{
+display:block;
+font-weight:600;
+margin-bottom:5px;
+color:#263650;
+font-size:13px;
+}
+
+.field input,
+.field textarea,
+.field select{
+width:100%;
+padding:10px 11px;
+border:1px solid #d7deea;
+border-radius:7px;
+font:inherit;
+font-size:14px;
+background:#fff;
+color:#263650;
+outline:none;
+transition:border-color .2s,box-shadow .2s;
+}
+
+.field input:focus,
+.field textarea:focus,
+.field select:focus{
+border-color:#1d3557;
+box-shadow:0 0 0 3px rgba(29,53,87,.09);
+}
+
+.field textarea{
+min-height:75px;
+resize:vertical;
+}
+
+.entry-card{
+border:1px solid #dfe5ee;
+border-radius:9px;
+padding:13px;
+margin-bottom:12px;
+background:#f9fbfe;
+}
+
+.entry-card h4{
+font-size:14px;
+color:#263650;
+margin-bottom:12px;
+}
+
+.add-btn,
+.remove-btn{
+border:0;
+border-radius:7px;
+padding:9px 13px;
+font-weight:600;
+cursor:pointer;
+font-size:13px;
+transition:background .2s;
+}
+
+.add-btn{
+background:#e8eef9;
+color:#1d3557;
+width:100%;
+margin-bottom:8px;
+}
+
+.add-btn:hover{
+background:#dbe5f5;
+}
+
+.remove-btn{
+background:#fff0f0;
+color:#b42318;
+margin-top:5px;
+}
+
+.remove-btn:hover{
+background:#ffe0e0;
+}
+
+.preview-note{
+font-size:12px;
+color:#68758a;
+margin-bottom:13px;
+line-height:1.5;
+}
+
+/* =====================================
+   CLASSIC PROFESSIONAL CV DESIGN
+===================================== */
+
+.cv-paper{
+width:100%;
+max-width:210mm;
+min-height:297mm;
+margin:0 auto;
+padding:17mm 16mm;
+background:#fff;
+color:#222;
+border:1px solid #dfe4eb;
+box-shadow:0 3px 15px rgba(0,0,0,.07);
+font-family:Arial,Helvetica,sans-serif;
+font-size:10pt;
+line-height:1.45;
+overflow-wrap:anywhere;
+}
+
+.cv-header{
+border-bottom:2px solid #1d3557;
+padding-bottom:13px;
+margin-bottom:17px;
+}
+
+.cv-name{
+font-size:23pt;
+line-height:1.2;
+color:#101d36;
+font-weight:700;
+letter-spacing:.2px;
+margin-bottom:5px;
+overflow-wrap:anywhere;
+}
+
+.cv-job{
+font-size:10.5pt;
+color:#1d3557;
+font-weight:600;
+margin-bottom:8px;
+}
+
+.cv-contact{
+font-size:9pt;
+color:#505b6b;
+line-height:1.6;
+overflow-wrap:anywhere;
+}
+
+.cv-section{
+margin-top:15px;
+}
+
+.cv-section h3{
+font-size:10pt;
+color:#1d3557;
+font-weight:700;
+text-transform:uppercase;
+letter-spacing:.8px;
+border-bottom:1px solid #aeb9c8;
+padding-bottom:5px;
+margin-bottom:8px;
+}
+
+.cv-section p{
+font-size:9.5pt;
+line-height:1.5;
+white-space:pre-line;
+overflow-wrap:anywhere;
+color:#303030;
+margin:0;
+}
+
+.cv-entry{
+margin-bottom:11px;
+break-inside:avoid;
+page-break-inside:avoid;
+}
+
+.cv-entry:last-child{
+margin-bottom:0;
+}
+
+.cv-entry strong{
+font-size:10pt;
+color:#202938;
+font-weight:700;
+}
+
+.cv-entry small{
+font-size:9pt;
+color:#566171;
+display:block;
+line-height:1.45;
+margin-top:2px;
+}
+
+.cv-entry p{
+margin-top:4px;
+font-size:9.3pt;
+line-height:1.45;
+}
+
+.cv-entry:empty{
+display:none;
+}
+
+[hidden]{
+display:none!important;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media(max-width:1000px){
+.builder-layout{
+grid-template-columns:1fr;
+}
+
+.cv-paper{
+max-width:210mm;
+}
+}
+
 @media(max-width:800px){
-.builder-layout{grid-template-columns:1fr}
-.builder-page{padding:20px 0 40px}
-.builder-panel,.preview-panel{padding:15px}
-.cv-paper{padding:23px 17px;min-height:500px}
+.builder-page{
+padding:20px 0 40px;
+}
+
+.builder-heading h1{
+font-size:25px;
+}
+
+.builder-panel,
+.preview-panel{
+padding:15px;
+}
+
+.cv-paper{
+padding:13mm 11mm;
+min-height:250mm;
+}
+}
+
+@media(max-width:480px){
+.cv-paper{
+padding:10mm 8mm;
+font-size:9.5pt;
+}
+
+.cv-name{
+font-size:20pt;
+}
+
+.cv-section h3{
+font-size:9.5pt;
+}
+}
+
+/* =====================================
+   PRINT / PDF PAGE SETTINGS
+===================================== */
+
+@page{
+size:A4;
+margin:0;
+}
+
+@media print{
+
+html,
+body{
+margin:0!important;
+padding:0!important;
+background:#fff!important;
+}
+
+.site-header,
+.site-footer,
+.builder-heading,
+.builder-panel,
+.preview-panel>h2,
+.preview-note{
+display:none!important;
+}
+
+.builder-page{
+padding:0!important;
+margin:0!important;
+}
+
+.builder-layout{
+display:block!important;
+}
+
+.preview-panel{
+display:block!important;
+padding:0!important;
+margin:0!important;
+border:0!important;
+border-radius:0!important;
+box-shadow:none!important;
+}
+
+.cv-paper{
+width:210mm!important;
+max-width:none!important;
+min-height:0!important;
+margin:0!important;
+padding:15mm 17mm!important;
+border:0!important;
+border-radius:0!important;
+box-shadow:none!important;
+font-size:10pt!important;
+-webkit-print-color-adjust:exact;
+print-color-adjust:exact;
+}
+
+.cv-header{
+break-after:avoid;
+page-break-after:avoid;
+}
+
+.cv-section{
+break-inside:auto;
+page-break-inside:auto;
+}
+
+.cv-section h3{
+break-after:avoid;
+page-break-after:avoid;
+}
+
+.cv-entry{
+break-inside:avoid;
+page-break-inside:avoid;
+}
+
 }
 </style>
 </head>
@@ -72,6 +428,7 @@
 <h2>Enter Your Details</h2>
 
 <h3 class="section-title">CV Type</h3>
+
 <div class="field">
 <label>Choose Your Applicant Type</label>
 <select id="applicant-type">
@@ -82,12 +439,36 @@
 </div>
 
 <h3 class="section-title">Personal Information</h3>
-<div class="field"><label>Full Name</label><input id="name" placeholder="e.g. John Smith"></div>
-<div class="field"><label>Professional Job Title (Optional)</label><input id="job" placeholder="e.g. Marketing Executive"></div>
-<div class="field"><label>Email Address</label><input id="email" type="email" placeholder="john@example.com"></div>
-<div class="field"><label>Phone Number</label><input id="phone" placeholder="+880 1XXXXXXXXX"></div>
-<div class="field"><label>Location</label><input id="location" placeholder="City, Country"></div>
-<div class="field"><label>LinkedIn / Portfolio</label><input id="linkedin" placeholder="LinkedIn profile or website"></div>
+
+<div class="field">
+<label>Full Name</label>
+<input id="name" placeholder="e.g. John Smith">
+</div>
+
+<div class="field">
+<label>Professional Job Title (Optional)</label>
+<input id="job" placeholder="e.g. Marketing Executive">
+</div>
+
+<div class="field">
+<label>Email Address</label>
+<input id="email" type="email" placeholder="john@example.com">
+</div>
+
+<div class="field">
+<label>Phone Number</label>
+<input id="phone" placeholder="+880 1XXXXXXXXX">
+</div>
+
+<div class="field">
+<label>Location</label>
+<input id="location" placeholder="City, Country">
+</div>
+
+<div class="field">
+<label>LinkedIn / Portfolio</label>
+<input id="linkedin" placeholder="LinkedIn profile or website">
+</div>
 
 <h3 class="section-title">Career Objective / Professional Summary</h3>
 
@@ -167,14 +548,19 @@
 </section>
 
 <section class="preview-panel">
+
 <h2>Live CV Preview</h2>
 <p class="preview-note">Your CV preview updates as you type.</p>
 
 <div class="cv-paper">
 
+<div class="cv-header">
+
 <div class="cv-name" id="p-name">Your Name</div>
 <div class="cv-job" id="p-job" hidden></div>
-<div class="cv-contact" id="p-contact">Email | Phone | Location | LinkedIn / Portfolio</div>
+<div class="cv-contact" id="p-contact" hidden></div>
+
+</div>
 
 <div class="cv-section" id="s-summary">
 <h3 id="p-summary-heading">Professional Summary</h3>
@@ -244,9 +630,15 @@
 </footer>
 
 <script>
+
 const $ = id => document.getElementById(id);
 
+/* =====================================
+   BASIC TEXT FIELDS
+===================================== */
+
 function updateText(inputId,previewId){
+
 const value=$(inputId).value.trim();
 $(previewId).textContent=value;
 
@@ -254,11 +646,14 @@ if(previewId==="p-name"){
 $(previewId).textContent=value||"Your Name";
 return;
 }
+
 if(previewId==="p-job"){
 $(previewId).hidden=!value;
 return;
 }
+
 $(previewId).parentElement.hidden=!value;
+
 }
 
 [
@@ -267,57 +662,116 @@ $(previewId).parentElement.hidden=!value;
 ["summary","p-summary"],
 ["skills","p-skills"]
 ].forEach(([input,preview])=>{
-$(input).addEventListener("input",()=>updateText(input,preview));
+
+$(input).addEventListener("input",()=>{
+updateText(input,preview);
 });
+
+});
+
+/* =====================================
+   CONTACT INFORMATION
+===================================== */
 
 function updateContact(){
+
 const values=["email","phone","location","linkedin"]
-.map(id=>$(id).value.trim()).filter(Boolean);
+.map(id=>$(id).value.trim())
+.filter(Boolean);
+
 $("p-contact").textContent=values.join(" | ");
-$("p-contact").parentElement.hidden=!values.length;
+$("p-contact").hidden=!values.length;
+
 }
+
 ["email","phone","location","linkedin"].forEach(id=>{
+
 $(id).addEventListener("input",updateContact);
+
 });
 
+/* =====================================
+   SUMMARY HEADING
+===================================== */
+
 function updateSummaryHeading(){
+
 const custom=$("summary-heading").value==="custom";
+
 $("custom-heading-field").hidden=!custom;
+
 $("p-summary-heading").textContent=custom
 ?($("custom-heading").value.trim()||"Your Heading")
 :$("summary-heading").value;
+
 }
 
+$("summary-heading").addEventListener("change",updateSummaryHeading);
+
+$("custom-heading").addEventListener("input",updateSummaryHeading);
+
+/* =====================================
+   FRESHER / EXPERIENCED CV ORDER
+===================================== */
+
 function updateApplicantType(){
+
 const type=$("applicant-type").value;
 const paper=document.querySelector(".cv-paper");
 
 const sectionOrder={
+
 fresher:[
-"s-summary","s-education","s-skills","s-projects",
-"s-training","s-certifications","s-volunteer",
-"s-awards","s-experience","s-languages","s-references"
+"s-summary",
+"s-education",
+"s-skills",
+"s-projects",
+"s-training",
+"s-certifications",
+"s-volunteer",
+"s-awards",
+"s-experience",
+"s-languages",
+"s-references"
 ],
+
 experienced:[
-"s-summary","s-experience","s-skills","s-education",
-"s-projects","s-certifications","s-training",
-"s-awards","s-volunteer","s-languages","s-references"
+"s-summary",
+"s-experience",
+"s-skills",
+"s-education",
+"s-projects",
+"s-certifications",
+"s-training",
+"s-awards",
+"s-volunteer",
+"s-languages",
+"s-references"
 ]
+
 };
 
-sectionOrder[type].forEach(id=>paper.appendChild($(id)));
+sectionOrder[type].forEach(id=>{
+paper.appendChild($(id));
+});
 
 $("summary-heading").value=type==="fresher"
-?"Career Objective":"Professional Summary";
+?"Career Objective"
+:"Professional Summary";
+
 $("summary").placeholder=type==="fresher"
 ?"Explain your career goals, relevant strengths and the value you hope to bring..."
 :"Summarize your professional experience, key strengths and career achievements...";
+
 updateSummaryHeading();
+
 }
 
 $("applicant-type").addEventListener("change",updateApplicantType);
-$("summary-heading").addEventListener("change",updateSummaryHeading);
-$("custom-heading").addEventListener("input",updateSummaryHeading);
+
+/* =====================================
+   ENTRY COUNTERS
+===================================== */
 
 let experienceCount=0;
 let educationCount=0;
@@ -329,93 +783,140 @@ let trainingCount=0;
 let volunteerCount=0;
 let referenceCount=0;
 
+/* =====================================
+   ADD ENTRY FUNCTION
+===================================== */
+
 function addEntry(type){
+
 const config={
+
 experience:{
-list:"experience-list",count:++experienceCount,label:"Experience",
+list:"experience-list",
+count:++experienceCount,
+label:"Experience",
 fields:[
 ["Job Title","entry-title","e.g. Sales Executive"],
 ["Company","entry-place","Company name"],
 ["Dates","entry-date","Jan 2023 – Dec 2024"],
 ["Responsibilities & Achievements","entry-detail","Describe your work and achievements...","textarea"]
-]},
+]
+},
+
 education:{
-list:"education-list",count:++educationCount,label:"Education",
+list:"education-list",
+count:++educationCount,
+label:"Education",
 fields:[
 ["Degree / Qualification","entry-title","Bachelor of Business Administration"],
 ["Institution","entry-place","Institution name"],
 ["Year / Duration","entry-date","2021 – 2025"],
 ["Details / Results","entry-detail","Academic achievements or results","textarea"]
-]},
+]
+},
+
 project:{
-list:"projects-list",count:++projectCount,label:"Project",
+list:"projects-list",
+count:++projectCount,
+label:"Project",
 fields:[
 ["Project Name","entry-title","Project name"],
 ["Your Role","entry-role","Your role"],
 ["Organization / Client","entry-place","Organization name"],
 ["Date","entry-date","Year or duration"],
 ["Description","entry-detail","Describe the project and your contribution","textarea"]
-]},
+]
+},
+
 certification:{
-list:"certifications-list",count:++certificationCount,label:"Certification",
+list:"certifications-list",
+count:++certificationCount,
+label:"Certification",
 fields:[
 ["Certificate Name","entry-title","Certificate name"],
 ["Issuing Organization","entry-place","Organization name"],
 ["Issue Date","entry-date","Month / Year"],
 ["Credential ID (Optional)","entry-id","Credential ID"]
-]},
+]
+},
+
 language:{
-list:"languages-list",count:++languageCount,label:"Language",
+list:"languages-list",
+count:++languageCount,
+label:"Language",
 fields:[
 ["Language Name","entry-title","e.g. English"],
-["Proficiency Level","entry-level","", "select"]
-]},
+["Proficiency Level","entry-level","","select"]
+]
+},
+
 award:{
-list:"awards-list",count:++awardCount,label:"Award / Achievement",
+list:"awards-list",
+count:++awardCount,
+label:"Award / Achievement",
 fields:[
 ["Award / Achievement Name","entry-title","e.g. Employee of the Month"],
 ["Awarding Organization","entry-place","Organization name"],
 ["Date","entry-date","Month / Year"],
 ["Details (Optional)","entry-detail","Briefly describe the achievement","textarea"]
-]},
+]
+},
+
 training:{
-list:"training-list",count:++trainingCount,label:"Training / Workshop",
+list:"training-list",
+count:++trainingCount,
+label:"Training / Workshop",
 fields:[
 ["Training / Workshop Title","entry-title","Program title"],
 ["Training Provider","entry-place","Organization / Institution"],
 ["Date / Duration","entry-date","Month / Year or duration"],
 ["Details (Optional)","entry-detail","Topics covered or skills gained","textarea"]
-]},
+]
+},
+
 volunteer:{
-list:"volunteer-list",count:++volunteerCount,label:"Volunteer Experience",
+list:"volunteer-list",
+count:++volunteerCount,
+label:"Volunteer Experience",
 fields:[
 ["Role / Position","entry-title","e.g. Event Volunteer"],
 ["Organization","entry-place","Organization name"],
 ["Dates","entry-date","Month Year – Month Year"],
 ["Responsibilities & Contributions","entry-detail","Describe your contributions","textarea"]
-]},
+]
+},
+
 reference:{
-list:"references-list",count:++referenceCount,label:"Reference",
+list:"references-list",
+count:++referenceCount,
+label:"Reference",
 fields:[
 ["Full Name","entry-title","Reference full name"],
 ["Position / Relationship","entry-role","Job title or professional relationship"],
 ["Organization","entry-place","Organization name"],
 ["Email Address","entry-email","name@example.com"],
 ["Phone Number (Optional)","entry-phone","+880 1XXXXXXXXX"]
-]}
+]
+}
+
 };
 
 const c=config[type];
+
 const card=document.createElement("div");
 card.className="entry-card";
 card.dataset.type=type;
+
 card.innerHTML=`<h4>${c.label} ${c.count}</h4>`;
 
 c.fields.forEach(([label,cls,placeholder,kind])=>{
+
 const wrap=document.createElement("div");
 wrap.className="field";
+
 const lab=document.createElement("label");
 lab.textContent=label;
+
 const input=kind==="textarea"
 ?document.createElement("textarea")
 :kind==="select"
@@ -423,6 +924,7 @@ const input=kind==="textarea"
 :document.createElement("input");
 
 if(kind==="select"){
+
 [
 ["","Choose proficiency"],
 ["Basic","Basic"],
@@ -431,73 +933,113 @@ if(kind==="select"){
 ["Fluent","Fluent"],
 ["Native","Native"]
 ].forEach(([value,text])=>{
+
 const option=document.createElement("option");
 option.value=value;
 option.textContent=text;
 input.appendChild(option);
+
 });
+
 }else{
+
 input.placeholder=placeholder;
+
 }
+
 input.className=cls;
+
 wrap.append(lab,input);
 card.appendChild(wrap);
-input.addEventListener("input",()=>renderEntries(type));
-input.addEventListener("change",()=>renderEntries(type));
+
+input.addEventListener("input",()=>{
+renderEntries(type);
+});
+
+input.addEventListener("change",()=>{
+renderEntries(type);
+});
+
 });
 
 const remove=document.createElement("button");
+
 remove.type="button";
 remove.className="remove-btn";
 remove.textContent="Remove Entry";
+
 remove.addEventListener("click",()=>{
+
 card.remove();
 renderEntries(type);
+
 });
+
 card.appendChild(remove);
+
 $(c.list).appendChild(card);
+
 renderEntries(type);
+
 }
 
+/* =====================================
+   RENDER ENTRIES IN CV PREVIEW
+===================================== */
+
 function renderEntries(type){
+
 const mapping={
-experience:["experience-list","p-experience","Your experience will appear here."],
-education:["education-list","p-education","Your education will appear here."],
-project:["projects-list","p-projects",""],
-certification:["certifications-list","p-certifications",""],
-language:["languages-list","p-languages",""],
-award:["awards-list","p-awards",""],
-training:["training-list","p-training",""],
-volunteer:["volunteer-list","p-volunteer",""],
-reference:["references-list","p-references",""]
+
+experience:["experience-list","p-experience"],
+education:["education-list","p-education"],
+project:["projects-list","p-projects"],
+certification:["certifications-list","p-certifications"],
+language:["languages-list","p-languages"],
+award:["awards-list","p-awards"],
+training:["training-list","p-training"],
+volunteer:["volunteer-list","p-volunteer"],
+reference:["references-list","p-references"]
+
 };
 
 const [listId,previewId]=mapping[type];
+
 const preview=$(previewId);
+
 preview.replaceChildren();
 
-const sectionLabels = {
-experience: "Experience",
-education: "Education",
-project: "Project",
-certification: "Certification",
-language: "Language",
-award: "Award / Achievement",
-training: "Training / Workshop",
-volunteer: "Volunteer Experience",
-reference: "Reference"
+const sectionLabels={
+
+experience:"Experience",
+education:"Education",
+project:"Project",
+certification:"Certification",
+language:"Language",
+award:"Award / Achievement",
+training:"Training / Workshop",
+volunteer:"Volunteer Experience",
+reference:"Reference"
+
 };
 
 $(listId).querySelectorAll(".entry-card").forEach((card,index)=>{
-card.querySelector("h4").textContent =
-sectionLabels[type] + " " + (index + 1);
+
+card.querySelector("h4").textContent=
+sectionLabels[type]+" "+(index+1);
+
 });
 
 let total=0;
 
 $(listId).querySelectorAll(".entry-card").forEach(card=>{
-const values=[...card.querySelectorAll("input,textarea,select")].map(el=>el.value.trim());
+
+const values=[
+...card.querySelectorAll("input,textarea,select")
+].map(el=>el.value.trim());
+
 if(!values.some(Boolean))return;
+
 total++;
 
 const entry=document.createElement("div");
@@ -505,43 +1047,77 @@ entry.className="cv-entry";
 
 const title=document.createElement("strong");
 title.textContent=values[0];
-if(values[0])entry.appendChild(title);
+
+if(values[0]){
+entry.appendChild(title);
+}
 
 const meta=document.createElement("small");
+
 let metaValues=[];
 let detailValue="";
 
 if(type==="project" || type==="certification"){
+
 metaValues=[values[1],values[2],values[3]];
+
 }else if(type==="language"){
+
 metaValues=[values[1]];
+
 }else if(type==="reference"){
+
 metaValues=[values[1],values[2],values[3],values[4]];
+
 }else{
+
 metaValues=[values[1],values[2]];
+
 }
 
-if(type==="experience" || type==="education" || type==="award" ||
-type==="training" || type==="volunteer"){
+if(
+type==="experience" ||
+type==="education" ||
+type==="award" ||
+type==="training" ||
+type==="volunteer"
+){
+
 detailValue=values[3];
+
 }else if(type==="project"){
+
 detailValue=values[4];
+
 }
 
 meta.textContent=metaValues.filter(Boolean).join(" | ");
-if(meta.textContent)entry.appendChild(meta);
+
+if(meta.textContent){
+entry.appendChild(meta);
+}
 
 if(detailValue){
+
 const p=document.createElement("p");
 p.textContent=detailValue;
 entry.appendChild(p);
+
 }
+
 preview.appendChild(entry);
+
 });
 
 const section=preview.closest(".cv-section");
+
 section.hidden=total===0;
+
 }
+
+/* =====================================
+   ADD BUTTON EVENTS
+===================================== */
 
 [
 ["add-experience","experience"],
@@ -553,18 +1129,31 @@ section.hidden=total===0;
 ["add-training","training"],
 ["add-volunteer","volunteer"],
 ["add-reference","reference"]
+
 ].forEach(([button,type])=>{
-$(button).addEventListener("click",()=>addEntry(type));
+
+$(button).addEventListener("click",()=>{
+addEntry(type);
 });
 
+});
+
+/* =====================================
+   INITIALIZE BUILDER
+===================================== */
+
 updateApplicantType();
+
 updateText("job","p-job");
 updateText("summary","p-summary");
 updateText("skills","p-skills");
+
 updateContact();
+
 addEntry("experience");
 addEntry("education");
 
 </script>
+
 </body>
-</html>
+  </html>
