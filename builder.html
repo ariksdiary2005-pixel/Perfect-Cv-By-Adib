@@ -71,15 +71,25 @@
 
 <h2>Enter Your Details</h2>
 
+<h3 class="section-title">CV Type</h3>
+<div class="field">
+<label>Choose Your Applicant Type</label>
+<select id="applicant-type">
+<option value="fresher">Fresher / Entry-Level</option>
+<option value="experienced">Experienced Professional</option>
+</select>
+<p class="preview-note">Your CV section order and default profile heading will adjust to your selection.</p>
+</div>
+
 <h3 class="section-title">Personal Information</h3>
 <div class="field"><label>Full Name</label><input id="name" placeholder="e.g. John Smith"></div>
-<div class="field"><label>Professional Title</label><input id="job" placeholder="e.g. Marketing Executive"></div>
+<div class="field"><label>Professional Job Title (Optional)</label><input id="job" placeholder="e.g. Marketing Executive"></div>
 <div class="field"><label>Email Address</label><input id="email" type="email" placeholder="john@example.com"></div>
 <div class="field"><label>Phone Number</label><input id="phone" placeholder="+880 1XXXXXXXXX"></div>
 <div class="field"><label>Location</label><input id="location" placeholder="City, Country"></div>
 <div class="field"><label>LinkedIn / Portfolio</label><input id="linkedin" placeholder="LinkedIn profile or website"></div>
 
-<h3 class="section-title">Profile / Summary</h3>
+<h3 class="section-title">Career Objective / Professional Summary</h3>
 
 <div class="field">
 <label>Choose Section Heading</label>
@@ -109,7 +119,7 @@
 
 <div class="field">
 <label>Write Your Content</label>
-<textarea id="summary" placeholder="Write your professional summary or career objective..."></textarea>
+<textarea id="summary" placeholder="Write your career objective..."></textarea>
 </div>
 
 <h3 class="section-title">Work Experience</h3>
@@ -163,7 +173,7 @@
 <div class="cv-paper">
 
 <div class="cv-name" id="p-name">Your Name</div>
-<div class="cv-job" id="p-job">Professional Title</div>
+<div class="cv-job" id="p-job" hidden></div>
 <div class="cv-contact" id="p-contact">Email | Phone | Location | LinkedIn / Portfolio</div>
 
 <div class="cv-section" id="s-summary">
@@ -239,6 +249,15 @@ const $ = id => document.getElementById(id);
 function updateText(inputId,previewId){
 const value=$(inputId).value.trim();
 $(previewId).textContent=value;
+
+if(previewId==="p-name"){
+$(previewId).textContent=value||"Your Name";
+return;
+}
+if(previewId==="p-job"){
+$(previewId).hidden=!value;
+return;
+}
 $(previewId).parentElement.hidden=!value;
 }
 
@@ -268,6 +287,35 @@ $("p-summary-heading").textContent=custom
 ?($("custom-heading").value.trim()||"Your Heading")
 :$("summary-heading").value;
 }
+
+function updateApplicantType(){
+const type=$("applicant-type").value;
+const paper=document.querySelector(".cv-paper");
+
+const sectionOrder={
+fresher:[
+"s-summary","s-education","s-skills","s-projects",
+"s-training","s-certifications","s-volunteer",
+"s-awards","s-experience","s-languages","s-references"
+],
+experienced:[
+"s-summary","s-experience","s-skills","s-education",
+"s-projects","s-certifications","s-training",
+"s-awards","s-volunteer","s-languages","s-references"
+]
+};
+
+sectionOrder[type].forEach(id=>paper.appendChild($(id)));
+
+$("summary-heading").value=type==="fresher"
+?"Career Objective":"Professional Summary";
+$("summary").placeholder=type==="fresher"
+?"Explain your career goals, relevant strengths and the value you hope to bring..."
+:"Summarize your professional experience, key strengths and career achievements...";
+updateSummaryHeading();
+}
+
+$("applicant-type").addEventListener("change",updateApplicantType);
 $("summary-heading").addEventListener("change",updateSummaryHeading);
 $("custom-heading").addEventListener("input",updateSummaryHeading);
 
@@ -491,16 +539,8 @@ entry.appendChild(p);
 preview.appendChild(entry);
 });
 
-if(type==="experience"||type==="education"){
-if(!total){
-const p=document.createElement("p");
-p.textContent=mapping[type][2];
-preview.appendChild(p);
-}
-}
-
 const section=preview.closest(".cv-section");
-section.hidden=total===0 && !["experience","education"].includes(type);
+section.hidden=total===0;
 }
 
 [
@@ -517,6 +557,11 @@ section.hidden=total===0 && !["experience","education"].includes(type);
 $(button).addEventListener("click",()=>addEntry(type));
 });
 
+updateApplicantType();
+updateText("job","p-job");
+updateText("summary","p-summary");
+updateText("skills","p-skills");
+updateContact();
 addEntry("experience");
 addEntry("education");
 
