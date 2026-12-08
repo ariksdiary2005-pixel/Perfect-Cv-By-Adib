@@ -1,1 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore professional CV and resume templates with Perfect CV By Adib.">
+  <title>CV Templates | Perfect CV By Adib</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    .gallery-hero {
+      padding: 75px 0 55px;
+      text-align: center;
+      background: linear-gradient(135deg, #f8faff, #eaf0fa);
+    }
+    .gallery-hero h1 {
+      font-size: clamp(32px, 5vw, 48px);
+      color: var(--primary);
+      line-height: 1.2;
+      margin-bottom: 15px;
+    }
+    .gallery-hero p {
+      color: var(--muted);
+      max-width: 600px;
+      margin: auto;
+    }
+    .gallery {
+      padding: 65px 0 90px;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+    .gallery-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: .25s;
+    }
+    .gallery-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+    }
+    .paper {
+      height: 330px;
+      margin: 20px;
+      padding: 27px 23px;
+      background: #fff;
+      border: 1px solid #e5e9f0;
+      box-shadow: 0 3px 12px rgba(16,29,54,.07);
+      overflow: hidden;
+    }
+    .paper-name {
+      font-size: 17px;
+      font-weight: 800;
+      color: #17243b;
+      margin-bottom: 3px;
+    }
+    .paper-role {
+      font-size: 9px;
+      color: #3569c8;
+      letter-spacing: 1px;
+      margin-bottom: 13px;
+    }
+    .paper-line {
+      height: 5px;
+      background: #e5e9f0;
+      border-radius: 4px;
+      margin: 7px 0;
+      width: 100%;
+    }
+    .paper-line.short { width: 65%; }
+    .paper-line.medium { width: 82%; }
+    .paper-heading {
+      font-size: 9px;
+      font-weight: 800;
+      color: #17243b;
+      letter-spacing: 1px;
+      border-bottom: 2px solid #3569c8;
+      padding-bottom: 4px;
+      margin: 17px 0 9px;
+    }
+    .paper-two {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 13px;
+      height: 100%;
+    }
+    .paper-sidebar {
+      background: #172b49;
+      padding: 12px 9px;
+      color: white;
+    }
+    .paper-sidebar .paper-line {
+      background: #60738f;
+    }
+    .paper-sidebar .paper-heading {
+      color: white;
+      border-color: #8aa9d8;
+    }
+    .paper-content { padding-top: 5px; }
+    .paper-academic {
+      border-top: 7px solid #536b8f;
+    }
+    .paper-corporate {
+      border-top: 8px solid #101d36;
+    }
+    .paper-international {
+      text-align: center;
+    }
+    .paper-international .paper-heading {
+      text-align: left;
+    }
+    .paper-fresher {
+      background: #f9fbff;
+      border-left: 6px solid #3569c8;
+    }
+    .paper-executive {
+      border-top: 7px solid #243d63;
+      padding-top: 35px;
+    }
+    .paper-profile {
+      border-top: 4px solid #3569c8;
+    }
+    .template-details {
+      padding: 0 21px 22px;
+    }
+    .template-details h2 {
+      font-size: 17px;
+      color: var(--primary);
+      margin-bottom: 5px;
+    }
+    .template-details p {
+      color: var(--muted);
+      font-size: 13px;
+      min-height: 43px;
+      margin-bottom: 17px;
+    }
+    .template-details .btn {
+      width: 100%;
+      padding: 11px;
+      font-size: 13px;
+    }
+    .template-number {
+      display: inline-block;
+      font-size: 10px;
+      color: var(--accent);
+      font-weight: 800;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+    @media(max-width: 900px) {
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media(max-width: 520px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+      .paper { height: 350px; }
+    }
+  </style>
+</head>
 
+<body>
+
+<header class="site-header">
+  <div class="container navbar">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">PC</span>
+      <span>Perfect CV <small>BY ADIB</small></span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="templates.html" class="active">Templates</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="about.html">About</a>
+      <a href="index.html#contact">Contact</a>
+      <a href="index.html#templates" class="nav-cta">Create My CV</a>
+    </nav>
+  </div>
+</header>
+
+<section class="gallery-hero">
+  <div class="container">
+    <span class="eyebrow">OUR CV COLLECTION</span>
+    <h1>Choose Your Perfect CV Template</h1>
+    <p>Explore professional resume designs made for different career paths, academic journeys and professional goals.</p>
+  </div>
+</section>
+
+<main class="gallery">
+  <div class="container">
+    <div class="gallery-grid">
+
+      <!-- 01 -->
+      <article class="gallery-card">
+        <div class="paper">
+          <div class="paper-name">JOHN SMITH</div>
+          <div class="paper-role">PROFESSIONAL ACCOUNTANT</div>
+          <div class="paper-line"></div>
+          <div class="paper-heading">PROFESSIONAL SUMMARY</div>
+          <div class="paper-line"></div>
+          <div class="paper-line medium"></div>
+          <div class="paper-heading">WORK EXPERIENCE</div>
+          <div class="paper-line short"></div>
+          <div class="paper-line"></div>
+          <div class="paper-line medium"></div>
+          <div class="paper-heading">EDUCATION</div>
+          <div class="paper-line medium"></div>
+          <div class="paper-heading">SKILLS</div>
+          <div class="paper-line"></div>
+        </div>
+        <div class="template-details">
+          <span class="template-number">TEMPLATE 01</span>
+          <h2>Classic Professional</h2>
+          <p>A clean and timeless CV design for traditional professional applications.</p>
+          <a href="builder.html?template=classic" class="btn btn-primary">Use This Template</a>
+        </div>
+      </article>
+
+      <!-- 02 -->
+      <article class="gallery-card">
+        <div class="paper paper-two">
+          <aside class="paper-sidebar">
+            <div class="paper-heading">CONTACT</div>
+            <div class="paper-line"></div>
+            <div class="paper-line short"></div>
+            <div class="paper-heading">SKILLS</div>
+            <div class="paper-line"></div>
+            <div class="paper-line short"></div>
+            <div class="paper-line"></div>
+          </aside>
+          <div class="paper-content">
+            <div class="paper-name">ALEX MORGAN</div>
+            <div class="paper-role">MARKETING SPECIALIST</div>
+            <div class="paper-heading">PROFILE</div>
+            <div class="paper-line"></div>
+            <div class="paper-line short"></div>
+            <div class="paper-heading">EXPERIENCE</div>
+            <div class="paper-line"></div>
+            <div class="paper-line medium"></div>
+            <div class="paper-heading">EDUCATION</div>
+            <div class="paper-line"></div>
+          </div>
+        </div>
+        <div class="template-details">
+          <span class="template-number">TEMPLATE 02</span>
+          <h2>Modern Professional</h2>
+          <p>A contemporary layout with a structured sidebar and modern visual style.</p>
+          <a href="builder.html?template=modern" class="btn btn-primary">Use This Template</a>
+        </div>
+      </article>
+
+      <!-- 03 -->
+      <article class="gallery-card">
+        <div class="paper paper-academic">
+          <div class="paper-name">DR. EMILY WILSON</div>
+          <div class="paper-role">RESEARCHER & ACADEMIC</div>
+          <div class="paper-heading">ACADEMIC PROFILE</div>
+          <div class="paper-line"></div>
+          <div class="paper-line medium"></div>
+          <div class="paper-heading">EDUCATION</div>
+          <div class="paper-line"></div>
+          <div class="paper-heading">RESEARCH & PUBLICATIONS</div>
+          <div class="paper-line"></div>
+          <div class="paper-line medium"></div>
+          <div class="paper-heading">AWARDS & HONOURS</div>
+          <div class="paper-line"></div>
+        </div>
+        <div class="template-details">
+          <span class="template-number">TEMPLATE 03</span>
+          <h2>Academic CV</h2>
+          <p>Designed for students, researchers, teachers and academic professionals.</p>
+          <a href="builder.html?template=academic" class="btn btn-primary">Use This Template</a>
+        </div>
+      </article>
+
+      <!-- 04 -->
+      <article class="gallery-card">
+        <div class="paper paper-corporate">
+          <div class="paper-name">MICHAEL ANDERSON</div>
+          <div class="paper-role">BUSINESS EXECUTIVE</div>
+          <div class="paper-heading">EXECUTIVE SUMMARY</div>
+          <div class="paper-line"></div>
+          <div class="paper-line medium"></div>
+          <div class="paper-heading">CORE COMPETENCIES</div>
+          <div class="paper-line"></div>
+          <div class="paper-heading">CAREER HISTORY</div>
+          <div class="paper-line"></div>
+          <div class="paper-line medium"></div>
+          <div class="paper-heading">EDUCATION</div>
+          <div class="paper-line"></div>
+        </div>
+        <div class="template-details">
+          <span class="template-number">TEMPLATE 04</span>
+          <h2>Corporate Resume</h2>
+          <p>A structured and polished resume for corporate and business environments.</p>
+          <a href="builder.html?template=corporate" class="btn btn-primary">Use This Template</a>
+        </div>
+      </article>
+
+      <!-- 05 -->
+      <article class="gallery-card">
+        <div class="paper paper-international">
+          <div class="paper-name">DAVID THOMAS</div>
+          <div class="paper-role">INTERNATIONAL PROFESSIONAL</div>
+          <div class="paper-heading">PERSONAL PROFILE</div>
+          <div class="paper-line"></div>
+          <div class="paper-line medium"></div>
+          <div class="paper-heading">PROFESSIONAL EXPERIENCE</div>
+          <div class="paper-line"></div>
+          <div class="paper-line"></div>
+          <div class="paper-heading">EDUCATION & QUALIFICATIONS</div>
+          <div class="paper-line"></div>
+          <div class="paper-heading">LANGUAGES</div>
+          <div class="paper-line short"></div>
+        </div>
+        <div class="template-details">
+          <span class="template-number">TEMPLATE 05</span>
+          <h2>International Resume</h2>
+          <p>A simple, adaptable and professional layout for international applications.</p>
+          <a href="builder.html?template=international" class="btn btn-primary">Use This Template</a>
+        </div>
+      </article>
+
+      <!-- 06 -->
+      <article class="gallery-card">
+        <div class="paper paper-fresher">
+          <div class="paper-name">JAMES MILLER</div>
+          <div class="paper-role">GRADUATE / ENTRY LEVEL</div>
+          <div class="paper-heading">CAREER OBJECTIVE</div>
+          <div class="paper-line"></div>
+          <div class="paper-heading">EDUCATION</div>
+          <div class="paper-line"></div>
+          <div class="paper-line medium"></div>
+          <div class="paper-heading">PROJECTS</div>
+          <div class="paper-line"></div>
+          <div class="paper-heading">SKILLS & ACTIVITIES</div>
+          <div class="paper-line"></div>
+        </div>
+        <div class="template-details">
+          <span class="template-number">TEMPLATE 06</span>
+          <h2>Graduate / Fresher CV</h2>
+          <p>Ideal for fresh graduates and job seekers with limited work experience.</p>
+          <a href="builder.html?template=fresher" class="btn btn-primary">Use This Template</a>
+        </div>
+      </article>
+
+      <!-- 07 -->
+      <article class="gallery-card">
+        <div class="paper paper-executive">
+          <div class="paper-name">ROBERT WILLIAMS</div>
+          <div class="paper-role">SENIOR BUSINESS LEADER</div>
+          <div class="paper-heading">LEADERSHIP PROFILE</div>
+          <div class="paper-line"></div>
+          <div class="paper-line medium"></div>
+          <div class="paper-heading">KEY ACHIEVEMENTS</div>
+          <div class="paper-line"></div>
+          <div class="paper-heading">EXECUTIVE EXPERIENCE</div>
+          <div class="paper-line"></div>
+          <div class="paper-line medium"></div>
+          <div class="paper-heading">EDUCATION</div>
+          <div class="paper-line"></div>
+        </div>
+        <div class="template-details">
+          <span class="template-number">TEMPLATE 07</span>
+          <h2>Executive Resume</h2>
+          <p>A refined and authoritative design for experienced professionals and leaders.</p>
+          <a href="builder.html?template=executive" class="btn btn-primary">Use This Template</a>
+        </div>
+      </article>
+
+      <!-- 08 -->
+      <article class="gallery-card">
+        <div class="paper paper-profile">
+          <div class="paper-name">SARAH JOHNSON</div>
+          <div class="paper-role">PROFESSIONAL PROFILE</div>
+          <div class="paper-heading">ABOUT ME</div>
+          <div class="paper-line"></div>
+          <div class="paper-line medium"></div>
+          <div class="paper-heading">EXPERIENCE</div>
+          <div class="paper-line"></div>
+          <div class="paper-heading">EDUCATION</div>
+          <div class="paper-line medium"></div>
+          <div class="paper-heading">SKILLS & CERTIFICATIONS</div>
+          <div class="paper-line"></div>
+        </div>
+        <div class="template-details">
+          <span class="template-number">TEMPLATE 08</span>
+          <h2>Professional Profile</h2>
+          <p>A versatile professional profile for showcasing skills and achievements.</p>
+          <a href="builder.html?template=profile" class="btn btn-primary">Use This Template</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <a href="index.html" class="brand footer-logo">
+          <span class="brand-mark">PC</span>
+          <span>Perfect CV <small>BY ADIB</small></span>
+        </a>
+        <p>Create a professional CV that represents your skills, experience and ambitions.</p>
+      </div>
+      <div class="footer-links">
+        <h3>Quick Links</h3>
+        <a href="index.html">Home</a>
+        <a href="templates.html">Templates</a>
+        <a href="pricing.html">Pricing</a>
+      </div>
+      <div class="footer-links">
+        <h3>Information</h3>
+        <a href="about.html">About Us</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Perfect CV By Adib. All rights reserved.</span>
+      <span>Designed for your career journey.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+      </html>
