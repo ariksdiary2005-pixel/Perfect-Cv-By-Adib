@@ -349,6 +349,20 @@ language:["languages-list","p-languages",""]
 const [listId,previewId]=mapping[type];
 const preview=$(previewId);
 preview.replaceChildren();
+
+const sectionLabels = {
+experience: "Experience",
+education: "Education",
+project: "Project",
+certification: "Certification",
+language: "Language"
+};
+
+$(listId).querySelectorAll(".entry-card").forEach((card,index)=>{
+card.querySelector("h4").textContent =
+sectionLabels[type] + " " + (index + 1);
+});
+
 let total=0;
 
 $(listId).querySelectorAll(".entry-card").forEach(card=>{
