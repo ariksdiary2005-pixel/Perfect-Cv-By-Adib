@@ -7,28 +7,12 @@
 <link rel="stylesheet" href="assets/css/style.css">
 
 <style>
-*{
-box-sizing:border-box;
-}
+*{box-sizing:border-box;}
 
-.builder-page{
-padding:30px 0 60px;
-}
-
-.builder-heading{
-text-align:center;
-margin-bottom:28px;
-}
-
-.builder-heading h1{
-color:#101d36;
-margin-bottom:8px;
-font-size:30px;
-}
-
-.builder-heading p{
-color:#68758a;
-}
+.builder-page{padding:30px 0 60px;}
+.builder-heading{text-align:center;margin-bottom:28px;}
+.builder-heading h1{color:#101d36;margin-bottom:8px;font-size:30px;}
+.builder-heading p{color:#68758a;}
 
 .builder-layout{
 display:grid;
@@ -37,8 +21,7 @@ gap:22px;
 align-items:start;
 }
 
-.builder-panel,
-.preview-panel{
+.builder-panel,.preview-panel{
 background:#fff;
 border:1px solid #e3e8f0;
 border-radius:14px;
@@ -47,8 +30,7 @@ box-shadow:0 5px 20px rgba(16,29,54,.05);
 min-width:0;
 }
 
-.builder-panel h2,
-.preview-panel h2{
+.builder-panel h2,.preview-panel h2{
 font-size:20px;
 color:#101d36;
 margin-bottom:18px;
@@ -62,10 +44,7 @@ padding-bottom:8px;
 margin:23px 0 14px;
 }
 
-.field{
-margin-bottom:13px;
-}
-
+.field{margin-bottom:13px;}
 .field label{
 display:block;
 font-weight:600;
@@ -74,9 +53,7 @@ color:#263650;
 font-size:13px;
 }
 
-.field input,
-.field textarea,
-.field select{
+.field input,.field textarea,.field select{
 width:100%;
 padding:10px 11px;
 border:1px solid #d7deea;
@@ -89,17 +66,12 @@ outline:none;
 transition:border-color .2s,box-shadow .2s;
 }
 
-.field input:focus,
-.field textarea:focus,
-.field select:focus{
+.field input:focus,.field textarea:focus,.field select:focus{
 border-color:#1d3557;
 box-shadow:0 0 0 3px rgba(29,53,87,.09);
 }
 
-.field textarea{
-min-height:75px;
-resize:vertical;
-}
+.field textarea{min-height:75px;resize:vertical;}
 
 .entry-card{
 border:1px solid #dfe5ee;
@@ -115,8 +87,7 @@ color:#263650;
 margin-bottom:12px;
 }
 
-.add-btn,
-.remove-btn{
+.add-btn,.remove-btn{
 border:0;
 border-radius:7px;
 padding:9px 13px;
@@ -133,19 +104,9 @@ width:100%;
 margin-bottom:8px;
 }
 
-.add-btn:hover{
-background:#dbe5f5;
-}
-
-.remove-btn{
-background:#fff0f0;
-color:#b42318;
-margin-top:5px;
-}
-
-.remove-btn:hover{
-background:#ffe0e0;
-}
+.add-btn:hover{background:#dbe5f5;}
+.remove-btn{background:#fff0f0;color:#b42318;margin-top:5px;}
+.remove-btn:hover{background:#ffe0e0;}
 
 .preview-note{
 font-size:12px;
@@ -154,16 +115,44 @@ margin-bottom:13px;
 line-height:1.5;
 }
 
-/* =====================================
-   PDF DOWNLOAD BUTTON
-===================================== */
+/* TEMPLATE SELECTOR AND PDF BUTTON */
 
 .pdf-toolbar{
 display:flex;
-justify-content:flex-end;
-align-items:center;
-gap:10px;
+justify-content:space-between;
+align-items:end;
+gap:12px;
+flex-wrap:wrap;
 margin-bottom:15px;
+}
+
+.template-control{
+display:flex;
+flex-direction:column;
+gap:5px;
+min-width:190px;
+}
+
+.template-control label{
+font-size:12px;
+font-weight:700;
+color:#263650;
+}
+
+.template-control select{
+width:100%;
+padding:9px 11px;
+border:1px solid #d7deea;
+border-radius:7px;
+background:#fff;
+color:#263650;
+font:inherit;
+font-size:13px;
+}
+
+.template-control select:focus{
+outline:2px solid rgba(29,53,87,.18);
+border-color:#1d3557;
 }
 
 .pdf-download-btn{
@@ -178,18 +167,9 @@ cursor:pointer;
 transition:background .2s;
 }
 
-.pdf-download-btn:hover{
-background:#1d3557;
-}
+.pdf-download-btn:hover{background:#1d3557;}
 
-.pdf-download-btn:disabled{
-opacity:.6;
-cursor:wait;
-}
-
-/* =====================================
-   CLASSIC PROFESSIONAL CV DESIGN
-===================================== */
+/* BASE CV DESIGN */
 
 .cv-paper{
 width:100%;
@@ -237,9 +217,7 @@ line-height:1.6;
 overflow-wrap:anywhere;
 }
 
-.cv-section{
-margin-top:15px;
-}
+.cv-section{margin-top:19px;}
 
 .cv-section h3{
 font-size:10pt;
@@ -249,7 +227,7 @@ text-transform:uppercase;
 letter-spacing:.8px;
 border-bottom:1px solid #aeb9c8;
 padding-bottom:5px;
-margin-bottom:8px;
+margin-bottom:10px;
 }
 
 .cv-section p{
@@ -262,14 +240,12 @@ margin:0;
 }
 
 .cv-entry{
-margin-bottom:11px;
+margin-bottom:8px;
 break-inside:avoid;
 page-break-inside:avoid;
 }
 
-.cv-entry:last-child{
-margin-bottom:0;
-}
+.cv-entry:last-child{margin-bottom:0;}
 
 .cv-entry strong{
 font-size:10pt;
@@ -281,51 +257,246 @@ font-weight:700;
 font-size:9pt;
 color:#566171;
 display:block;
-line-height:1.45;
-margin-top:2px;
+line-height:1.4;
+margin-top:1px;
 }
 
 .cv-entry p{
-margin-top:4px;
+margin-top:3px;
 font-size:9.3pt;
 line-height:1.45;
 }
 
-.cv-entry:empty{
-display:none;
+.cv-entry:empty{display:none;}
+[hidden]{display:none!important;}
+
+/* =========================================
+   EIGHT PROFESSIONAL TEMPLATE STYLES
+   Single-column text-based structure.
+========================================= */
+
+/* 01 — CLASSIC PROFESSIONAL */
+
+.cv-paper.template-classic{
+--accent:#1d3557;
+--heading:#1d3557;
+--rule:#aeb9c8;
+font-family:Arial,Helvetica,sans-serif;
 }
 
-[hidden]{
-display:none!important;
+.cv-paper.template-classic .cv-header{
+border-bottom:2px solid var(--accent);
 }
 
-/* =====================================
-   RESPONSIVE DESIGN
-===================================== */
+.cv-paper.template-classic .cv-section h3{
+color:var(--heading);
+border-bottom:1px solid var(--rule);
+}
+
+/* 02 — MODERN PROFESSIONAL */
+
+.cv-paper.template-modern{
+--accent:#087e8b;
+--heading:#123b45;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+.cv-paper.template-modern .cv-header{
+border-bottom:4px solid var(--accent);
+padding-bottom:16px;
+}
+
+.cv-paper.template-modern .cv-name{
+color:#123b45;
+letter-spacing:-.4px;
+}
+
+.cv-paper.template-modern .cv-job{color:var(--accent);}
+
+.cv-paper.template-modern .cv-section h3{
+color:var(--heading);
+border-bottom:2px solid #b9dadd;
+letter-spacing:1.1px;
+}
+
+/* 03 — ACADEMIC CV */
+
+.cv-paper.template-academic{
+--accent:#34495e;
+--heading:#243746;
+font-family:Georgia,"Times New Roman",serif;
+}
+
+.cv-paper.template-academic .cv-name{
+font-family:Arial,Helvetica,sans-serif;
+font-size:22pt;
+color:#243746;
+}
+
+.cv-paper.template-academic .cv-header{
+border-bottom:1px solid #718096;
+}
+
+.cv-paper.template-academic .cv-section h3{
+font-family:Arial,Helvetica,sans-serif;
+color:var(--heading);
+border-bottom:1px solid #9aa8b5;
+letter-spacing:.5px;
+}
+
+.cv-paper.template-academic .cv-entry strong{
+font-family:Arial,Helvetica,sans-serif;
+}
+
+/* 04 — CORPORATE RESUME */
+
+.cv-paper.template-corporate{
+--accent:#243b64;
+--heading:#172b4d;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+.cv-paper.template-corporate .cv-header{
+border-left:5px solid var(--accent);
+border-bottom:1px solid #d5dce6;
+padding:3px 0 12px 13px;
+}
+
+.cv-paper.template-corporate .cv-name{
+color:var(--heading);
+font-size:22pt;
+}
+
+.cv-paper.template-corporate .cv-section h3{
+color:var(--heading);
+background:#f1f4f8;
+padding:6px 8px;
+border:0;
+letter-spacing:.6px;
+}
+
+/* 05 — INTERNATIONAL RESUME */
+
+.cv-paper.template-international{
+--accent:#276678;
+--heading:#244b5a;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+.cv-paper.template-international .cv-header{
+border-bottom:2px solid var(--accent);
+padding-bottom:12px;
+}
+
+.cv-paper.template-international .cv-name{color:#244b5a;}
+.cv-paper.template-international .cv-contact{line-height:1.7;}
+
+.cv-paper.template-international .cv-section h3{
+color:var(--heading);
+border-bottom:1px solid #9db7c0;
+letter-spacing:.5px;
+}
+
+/* 06 — GRADUATE / FRESHER CV */
+
+.cv-paper.template-graduate{
+--accent:#4b6382;
+--heading:#263f5d;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+.cv-paper.template-graduate .cv-header{
+border-bottom:3px solid var(--accent);
+}
+
+.cv-paper.template-graduate .cv-name{color:#263f5d;}
+
+.cv-paper.template-graduate .cv-section h3{
+color:var(--heading);
+border-bottom:1px solid #b8c5d4;
+letter-spacing:.9px;
+}
+
+.cv-paper.template-graduate .cv-entry{margin-bottom:7px;}
+
+/* 07 — EXECUTIVE RESUME */
+
+.cv-paper.template-executive{
+--accent:#182d4e;
+--heading:#182d4e;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+.cv-paper.template-executive .cv-header{
+border-bottom:3px double var(--accent);
+padding-bottom:16px;
+}
+
+.cv-paper.template-executive .cv-name{
+font-size:25pt;
+color:#182d4e;
+letter-spacing:.4px;
+}
+
+.cv-paper.template-executive .cv-job{
+font-size:11pt;
+color:#425b7c;
+text-transform:uppercase;
+letter-spacing:.7px;
+}
+
+.cv-paper.template-executive .cv-section h3{
+color:var(--heading);
+border-bottom:1px solid #8292a8;
+letter-spacing:1px;
+}
+
+/* 08 — PROFESSIONAL PROFILE */
+
+.cv-paper.template-profile{
+--accent:#6b4f78;
+--heading:#493653;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+.cv-paper.template-profile .cv-header{
+border-bottom:2px solid var(--accent);
+padding-bottom:14px;
+}
+
+.cv-paper.template-profile .cv-name{color:#493653;}
+.cv-paper.template-profile .cv-job{color:#6b4f78;}
+
+.cv-paper.template-profile .cv-section h3{
+color:var(--heading);
+border-bottom:1px solid #c7b9ce;
+letter-spacing:.7px;
+}
+
+/* KEEP HEADINGS WITH THEIR CONTENT */
+
+.cv-paper[class*="template-"] .cv-section h3{
+break-after:avoid;
+page-break-after:avoid;
+}
+
+.cv-paper[class*="template-"] .cv-entry{
+orphans:2;
+widows:2;
+}
+
+/* RESPONSIVE DESIGN */
 
 @media(max-width:1000px){
-.builder-layout{
-grid-template-columns:1fr;
-}
-
-.cv-paper{
-max-width:210mm;
-}
+.builder-layout{grid-template-columns:1fr;}
+.cv-paper{max-width:210mm;}
 }
 
 @media(max-width:800px){
-.builder-page{
-padding:20px 0 40px;
-}
+.builder-page{padding:20px 0 40px;}
+.builder-heading h1{font-size:25px;}
 
-.builder-heading h1{
-font-size:25px;
-}
-
-.builder-panel,
-.preview-panel{
-padding:15px;
-}
+.builder-panel,.preview-panel{padding:15px;}
 
 .cv-paper{
 padding:13mm 11mm;
@@ -339,28 +510,20 @@ padding:10mm 8mm;
 font-size:9.5pt;
 }
 
-.cv-name{
-font-size:20pt;
+.cv-name{font-size:20pt;}
+.cv-section h3{font-size:9.5pt;}
 }
 
-.cv-section h3{
-font-size:9.5pt;
-}
-}
-
-/* =====================================
-   PRINT / PDF PAGE SETTINGS
-===================================== */
+/* PRINT / PDF PAGE SETTINGS */
 
 @page{
 size:A4;
-margin:0;
+margin:15mm 17mm;
 }
 
 @media print{
 
-html,
-body{
+html,body{
 margin:0!important;
 padding:0!important;
 background:#fff!important;
@@ -381,9 +544,7 @@ padding:0!important;
 margin:0!important;
 }
 
-.builder-layout{
-display:block!important;
-}
+.builder-layout{display:block!important;}
 
 .preview-panel{
 display:block!important;
@@ -395,11 +556,11 @@ box-shadow:none!important;
 }
 
 .cv-paper{
-width:210mm!important;
+width:auto!important;
 max-width:none!important;
 min-height:0!important;
 margin:0!important;
-padding:15mm 17mm!important;
+padding:0!important;
 border:0!important;
 border-radius:0!important;
 box-shadow:none!important;
@@ -583,12 +744,26 @@ page-break-inside:avoid;
 <p class="preview-note">Your CV preview updates as you type.</p>
 
 <div class="pdf-toolbar">
+<div class="template-control">
+<label for="template-select">Choose CV Template</label>
+<select id="template-select">
+<option value="classic">01. Classic Professional</option>
+<option value="modern">02. Modern Professional</option>
+<option value="academic">03. Academic CV</option>
+<option value="corporate">04. Corporate Resume</option>
+<option value="international">05. International Resume</option>
+<option value="graduate">06. Graduate / Fresher CV</option>
+<option value="executive">07. Executive Resume</option>
+<option value="profile">08. Professional Profile</option>
+</select>
+</div>
+
 <button type="button" class="pdf-download-btn" id="download-pdf">
 Download PDF
 </button>
 </div>
 
-<div class="cv-paper">
+<div class="cv-paper template-classic">
 
 <div class="cv-header">
 <div class="cv-name" id="p-name">Your Name</div>
@@ -667,9 +842,7 @@ Download PDF
 
 const $ = id => document.getElementById(id);
 
-/* =====================================
-   BASIC TEXT FIELDS
-===================================== */
+/* BASIC TEXT FIELDS */
 
 function updateText(inputId,previewId){
 
@@ -703,9 +876,7 @@ updateText(input,preview);
 
 });
 
-/* =====================================
-   CONTACT INFORMATION
-===================================== */
+/* CONTACT INFORMATION */
 
 function updateContact(){
 
@@ -719,14 +890,10 @@ $("p-contact").hidden=!values.length;
 }
 
 ["email","phone","location","linkedin"].forEach(id=>{
-
 $(id).addEventListener("input",updateContact);
-
 });
 
-/* =====================================
-   SUMMARY HEADING
-===================================== */
+/* SUMMARY HEADING */
 
 function updateSummaryHeading(){
 
@@ -741,12 +908,32 @@ $("p-summary-heading").textContent=custom
 }
 
 $("summary-heading").addEventListener("change",updateSummaryHeading);
-
 $("custom-heading").addEventListener("input",updateSummaryHeading);
 
-/* =====================================
-   FRESHER / EXPERIENCED CV ORDER
-===================================== */
+/* TEMPLATE SELECTION */
+
+const templateNames=[
+"classic","modern","academic","corporate",
+"international","graduate","executive","profile"
+];
+
+function updateTemplate(){
+
+const selected=$("template-select").value;
+const paper=document.querySelector(".cv-paper");
+
+templateNames.forEach(name=>{
+paper.classList.remove("template-"+name);
+});
+
+paper.classList.add("template-"+selected);
+
+}
+
+$("template-select").addEventListener("change",updateTemplate);
+updateTemplate();
+
+/* FRESHER / EXPERIENCED CV ORDER */
 
 function updateApplicantType(){
 
@@ -803,9 +990,7 @@ updateSummaryHeading();
 
 $("applicant-type").addEventListener("change",updateApplicantType);
 
-/* =====================================
-   ENTRY COUNTERS
-===================================== */
+/* ENTRY COUNTERS */
 
 let experienceCount=0;
 let educationCount=0;
@@ -817,9 +1002,7 @@ let trainingCount=0;
 let volunteerCount=0;
 let referenceCount=0;
 
-/* =====================================
-   ADD ENTRY FUNCTION
-===================================== */
+/* ADD ENTRY FUNCTION */
 
 function addEntry(type){
 
@@ -1017,9 +1200,7 @@ renderEntries(type);
 
 }
 
-/* =====================================
-   RENDER ENTRIES IN CV PREVIEW
-===================================== */
+/* RENDER ENTRIES IN CV PREVIEW */
 
 function renderEntries(type){
 
@@ -1040,7 +1221,6 @@ reference:["references-list","p-references"]
 const [listId,previewId]=mapping[type];
 
 const preview=$(previewId);
-
 preview.replaceChildren();
 
 const sectionLabels={
@@ -1092,21 +1272,13 @@ let metaValues=[];
 let detailValue="";
 
 if(type==="project" || type==="certification"){
-
 metaValues=[values[1],values[2],values[3]];
-
 }else if(type==="language"){
-
 metaValues=[values[1]];
-
 }else if(type==="reference"){
-
 metaValues=[values[1],values[2],values[3],values[4]];
-
 }else{
-
 metaValues=[values[1],values[2]];
-
 }
 
 if(
@@ -1116,13 +1288,9 @@ type==="award" ||
 type==="training" ||
 type==="volunteer"
 ){
-
 detailValue=values[3];
-
 }else if(type==="project"){
-
 detailValue=values[4];
-
 }
 
 meta.textContent=metaValues.filter(Boolean).join(" | ");
@@ -1132,11 +1300,9 @@ entry.appendChild(meta);
 }
 
 if(detailValue){
-
 const p=document.createElement("p");
 p.textContent=detailValue;
 entry.appendChild(p);
-
 }
 
 preview.appendChild(entry);
@@ -1144,14 +1310,11 @@ preview.appendChild(entry);
 });
 
 const section=preview.closest(".cv-section");
-
 section.hidden=total===0;
 
 }
 
-/* =====================================
-   ADD BUTTON EVENTS
-===================================== */
+/* ADD BUTTON EVENTS */
 
 [
 ["add-experience","experience"],
@@ -1172,31 +1335,13 @@ addEntry(type);
 
 });
 
-/* =====================================
-   DOWNLOAD CV AS PDF
-===================================== */
+/* DOWNLOAD CV AS PDF */
 
 $("download-pdf").addEventListener("click",()=>{
-
-const button=$("download-pdf");
-
-button.disabled=true;
-button.textContent="Preparing PDF...";
-
-setTimeout(()=>{
-
 window.print();
-
-button.disabled=false;
-button.textContent="Download PDF";
-
-},200);
-
 });
 
-/* =====================================
-   INITIALIZE BUILDER
-===================================== */
+/* INITIALIZE BUILDER */
 
 updateApplicantType();
 
